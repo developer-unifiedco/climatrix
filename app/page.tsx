@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ClimateHero, PageMotion } from "./climate-hero";
+import { BrandStory } from "./brand-story";
+import { ClimateHero } from "./climate-hero";
+import { SolutionStory } from "./solution-story";
 import "./climate-motion.css";
 import SiteFrame from "./site-frame";
 import { Consultation, Film } from "./media";
@@ -12,7 +14,7 @@ function Photo({ name, alt }: { name: string; alt: string }) {
         src={`/climatrix/${name}.webp`}
         alt={alt}
         fill
-        sizes="(max-width: 768px) 92vw, 960px"
+        sizes="(max-width: 760px) 94vw, 90vw"
       />
     </div>
   );
@@ -20,23 +22,15 @@ function Photo({ name, alt }: { name: string; alt: string }) {
 
 function Section({
   id,
-  label,
   tone = "",
   children,
 }: {
   id: string;
-  label: string;
   tone?: string;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`section ${tone}`}>
-      <span className="index left-index" aria-hidden="true">
-        {label}
-      </span>
-      <span className="index right-index" aria-hidden="true">
-        {label}
-      </span>
+    <section id={id} tabIndex={-1} className={`section ${tone}`}>
       <div className="inner">{children}</div>
     </section>
   );
@@ -45,10 +39,10 @@ function Section({
 function Title({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="section-title">
-      <p>{label}</p>
       <h2>
         <span>{children}</span>
       </h2>
+      <p>{label}</p>
     </div>
   );
 }
@@ -57,7 +51,7 @@ function Jump({ to, children }: { to: string; children: ReactNode }) {
   return (
     <a className="grid-button" href={to}>
       {children}
-      <span aria-hidden="true">›</span>
+      <i className="arrow" aria-hidden="true" />
     </a>
   );
 }
@@ -90,11 +84,11 @@ export default function Home() {
   return (
     <>
       <SiteFrame />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <ClimateHero />
-        <PageMotion />
+        <BrandStory />
 
-        <Section id="vision" label="OUR VISION">
+        <Section id="vision">
           <Title label="OUR VISION">
             Comfortable indoor
             <br />
@@ -105,25 +99,18 @@ export default function Home() {
             alt="A daylight-filled Saudi interior with integrated ceiling ventilation"
           />
           <div className="vision-copy">
-            <h3>
-              Climate control for
-              <br />
-              modern spaces.
-            </h3>
-            <div>
-              <p>
-                Climatrix brings air conditioning, ventilation and indoor air
-                quality together. We assess how a space is used, recommend a
-                suitable system and support it through installation and
-                maintenance.
-              </p>
-              <Jump to="#solutions">Our solutions</Jump>
-            </div>
+            <p>
+              Climatrix brings air conditioning, ventilation and indoor air
+              quality together. We assess how a space is used, recommend a
+              suitable system and support it through installation and
+              maintenance.
+            </p>
+            <Jump to="#solutions">Our solutions</Jump>
           </div>
         </Section>
 
         <Film />
-        <Section id="principles" label="WHY CLIMATRIX" tone="principles">
+        <Section id="principles" tone="principles">
           <Title label="WHY CLIMATRIX">What guides our work.</Title>
           <ul className="pledges">
             <li>Energy efficiency in system selection.</li>
@@ -132,16 +119,10 @@ export default function Home() {
           </ul>
           <div className="principles-foot">
             <Jump to="#approach">Our approach</Jump>
-            <Image
-              src="/climatrix/wordmark.png"
-              width={2200}
-              height={294}
-              alt="Climatrix"
-            />
           </div>
         </Section>
 
-        <Section id="solutions" label="SOLUTIONS">
+        <Section id="solutions">
           <div className="section-lead">
             <Title label="SOLUTIONS">What we do.</Title>
             <p>
@@ -149,22 +130,13 @@ export default function Home() {
               quality across residential, commercial and industrial spaces.
             </p>
           </div>
-          <div className="service-grid">
-            {services.map((s) => (
-              <article key={s.tag}>
-                <span className="tab">{s.tag}</span>
-                <Photo name={s.image} alt={s.alt} />
-                <h3>{s.name}</h3>
-                <p>{s.text}</p>
-              </article>
-            ))}
-          </div>
+          <SolutionStory services={services} />
           <div className="end">
             <Jump to="#contact">Discuss a project</Jump>
           </div>
         </Section>
 
-        <Section id="approach" label="OUR APPROACH" tone="blue-band">
+        <Section id="approach" tone="approach">
           <Title label="OUR APPROACH">
             From assessment
             <br />
@@ -191,7 +163,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="applications" label="APPLICATIONS">
+        <Section id="applications">
           <div className="section-lead">
             <Title label="APPLICATIONS">Where we work.</Title>
             <p>
@@ -209,7 +181,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="support" label="SUPPORT" tone="divided">
+        <Section id="support">
           <div className="section-lead">
             <Title label="SUPPORT">System care.</Title>
             <div className="support-rows">
@@ -229,13 +201,13 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="company" label="COMPANY" tone="divided company">
+        <Section id="company" tone="company">
           <Title label="COMPANY">About Climatrix.</Title>
           <Photo
             name="plant"
             alt="Air handling equipment and ventilation ducts"
           />
-          <div id="contact" className="contact-block">
+          <div id="contact" className="contact-block" tabIndex={-1}>
             <Image
               src="/climatrix/logo.png"
               width={720}
@@ -255,7 +227,10 @@ export default function Home() {
           </div>
         </Section>
         <footer>
-          © Climatrix HVAC Solutions <a href="#home">Back to top ↑</a>
+          © Climatrix HVAC Solutions{" "}
+          <a href="#home">
+            Back to top <i className="arrow arrow-up" aria-hidden="true" />
+          </a>
         </footer>
       </main>
     </>

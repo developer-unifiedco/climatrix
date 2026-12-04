@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 const sections = [
   "Vision",
@@ -13,113 +13,92 @@ const sections = [
   "Contact",
 ];
 
-function Ruler({ side }: { side: "top" | "bottom" | "left" | "right" }) {
-  const marks = side === "top" || side === "bottom" ? "12345678" : "ABCD";
-  return (
-    <div className={`ruler ruler-${side}`} aria-hidden="true">
-      {[...marks].map((mark) => (
-        <span key={mark}>{mark}</span>
-      ))}
-    </div>
-  );
-}
-
-function Readout() {
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const fields = bar.current!.querySelectorAll("span");
-    let clicks = 0;
-    let tick = 0;
-    let x = 0;
-    let y = 0;
-    function draw() {
-      tick = 0;
-      fields[2].textContent = "X = " + x;
-      fields[3].textContent = "Y = " + y;
-      fields[4].textContent = "C = " + clicks;
-      fields[5].textContent = "S = " + Math.round(window.scrollY);
-    }
-    function schedule() {
-      if (!tick) tick = requestAnimationFrame(draw);
-    }
-    function move(event: PointerEvent) {
-      x = event.clientX;
-      y = event.clientY;
-      schedule();
-    }
-    function click() {
-      clicks += 1;
-      schedule();
-    }
-    function clock() {
-      const now = new Date();
-      fields[0].textContent =
-        now.getFullYear() + "/" + (now.getMonth() + 1) + "/" + now.getDate();
-      fields[1].textContent = now.toLocaleTimeString("en-US");
-    }
-    clock();
-    draw();
-    const timer = setInterval(clock, 1000);
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("click", click);
-    return () => {
-      clearInterval(timer);
-      cancelAnimationFrame(tick);
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("click", click);
-    };
-  }, []);
-  return (
-    <div className="readout" ref={bar} aria-hidden="true">
-      {["Date", "Time", "X = 0", "Y = 0", "C = 0", "S = 0"].map((value) => (
-        <span key={value}>{value}</span>
-      ))}
-      <b>CLIMATE CONTROL / SAUDI ARABIA</b>
-    </div>
-  );
-}
-
 export default function SiteFrame() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("");
+  const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    function close() {
-      setOpen(false);
+    const targets = sections.map((name) =>
+      document.getElementById(name.toLowerCase()),
+    );
+    let frame = 0;
+    function update() {
+      frame = 0;
+      setScrolled(window.scrollY > 52);
+      const line = Math.max(100, window.innerHeight * 0.34);
+      let current = "";
+      for (const target of targets) {
+        if (target && target.getBoundingClientRect().top <= line)
+          current = target.id;
+      }
+      if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2
+      )
+        current = "contact";
+      setActive(current);
     }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const close = () => setOpen(false);
     function escape(event: KeyboardEvent) {
-      if (event.key === "Escape" && open) {
+      if (event.key === "Escape") {
         close();
         toggle.current?.focus();
       }
     }
+
+    function outside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !header.current?.contains(event.target)
+      )
+        close();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     window.addEventListener("keydown", escape);
     window.addEventListener("hashchange", close);
-    window.addEventListener("resize", close);
+    const desktop = window.matchMedia("(min-width: 901px)");
+    desktop.addEventListener("change", close);
     return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
       window.removeEventListener("keydown", escape);
       window.removeEventListener("hashchange", close);
-      window.removeEventListener("resize", close);
+      desktop.removeEventListener("change", close);
     };
   }, [open]);
+
   return (
     <>
       <a href="#main" className="skip">
         Skip to content
       </a>
-      <Ruler side="top" />
-      <Ruler side="bottom" />
-      <Ruler side="left" />
-      <Ruler side="right" />
-      <header className="mast">
+      <header className="mast" ref={header} data-scrolled={scrolled}>
         <a className="brand" href="#home" onClick={() => setOpen(false)}>
           <Image
             src="/climatrix/logo.png"
             width={720}
             height={155}
             alt="Climatrix home"
-            preload
           />
         </a>
         <button
@@ -138,18 +117,37 @@ export default function SiteFrame() {
           className={open ? "opened" : ""}
           aria-label="Main navigation"
         >
-          {sections.map((s) => (
+          {sections.map((section, index) => (
             <a
-              href={"#" + s.toLowerCase()}
-              key={s}
-              onClick={() => setOpen(false)}
+              href={"#" + section.toLowerCase()}
+              key={section}
+              aria-current={
+                active === section.toLowerCase() ? "location" : undefined
+              }
+              style={{ "--i": index } as CSSProperties}
+              onClick={(event) => {
+                setOpen(false);
+                if (
+                  open &&
+                  !event.metaKey &&
+                  !event.ctrlKey &&
+                  !event.shiftKey &&
+                  !event.altKey
+                ) {
+                  document
+                    .getElementById(section.toLowerCase())
+                    ?.focus({ preventScroll: true });
+                }
+              }}
             >
-              {s}
+              {section}
+              {section === "Contact" && (
+                <i className="arrow" aria-hidden="true" />
+              )}
             </a>
           ))}
         </nav>
       </header>
-      <Readout />
     </>
   );
 }

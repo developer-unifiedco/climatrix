@@ -16,7 +16,9 @@ export function Film() {
           void video.current?.play().catch(() => {});
         }}
       >
-        <span>▷ &nbsp; PLAY FILM</span>
+        <span>
+          <i className="play-icon" aria-hidden="true" /> Play film
+        </span>
       </button>
       <dialog
         className="movie-dialog"
@@ -56,7 +58,7 @@ export function Consultation({ email }: { email?: string }) {
           modal.current?.showModal();
         }}
       >
-        Request a consultation <span>›</span>
+        Request a consultation <i className="arrow" aria-hidden="true" />
       </button>
       <dialog ref={modal} className="enquiry" aria-labelledby="enquiry-title">
         <button
@@ -108,7 +110,13 @@ export function Consultation({ email }: { email?: string }) {
           </label>
           <label>
             Email
-            <input name="email" type="email" autoComplete="email" required />
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              spellCheck={false}
+              required
+            />
           </label>
           <label>
             Project details
@@ -116,7 +124,7 @@ export function Consultation({ email }: { email?: string }) {
           </label>
           <button className="grid-button">
             {email ? "Open email draft" : "Download project brief"}{" "}
-            <span>›</span>
+            <i className="arrow" aria-hidden="true" />
           </button>
           <p role="status">
             {saved ? "Your project brief is ready to share." : ""}
