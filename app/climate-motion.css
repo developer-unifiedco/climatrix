@@ -35,12 +35,12 @@
   gap: clamp(44px, 7vh, 84px);
 }
 .hero-type {
-  max-width: 650px;
+  max-width: 920px;
   margin-block: auto;
 }
 .hero h1 {
   display: grid;
-  font-size: clamp(75px, 10vw, 155px);
+  font-size: clamp(69px, 8.1vw, 128px);
   line-height: 0.85;
   letter-spacing: -0.074em;
   font-weight: 500;
@@ -215,7 +215,7 @@
     margin-block: auto 0;
   }
   .hero h1 {
-    font-size: clamp(65px, 16.4vw, 104px);
+    font-size: clamp(42px, 12.7vw, 89px);
   }
   .hero-type > p {
     max-width: 30ch;

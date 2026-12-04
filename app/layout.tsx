@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Climatrix | HVAC Solutions in Saudi Arabia",
   description:
-    "Climate control, air conditioning, ventilation and indoor air quality solutions for residential, commercial and industrial spaces.",
+    "Specialist HVAC, medical equipment cooling, ventilation and maintenance for hospitals, commercial buildings, industrial facilities and homes in Saudi Arabia.",
   icons: { icon: "/icon.png" },
 };
 

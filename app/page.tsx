@@ -126,11 +126,35 @@ export default function Home() {
           <div className="section-lead">
             <Title label="SOLUTIONS">What we do.</Title>
             <p>
-              Climatrix helps clients manage temperature, ventilation and air
-              quality across residential, commercial and industrial spaces.
+              We select and install cooling and ventilation systems, then maintain
+              them through years of use. We work with equipment from Trane,
+              Carrier and YORK.
             </p>
           </div>
           <SolutionStory services={services} />
+          <article className="medical-cooling" aria-labelledby="medical-title">
+            <div>
+              <p className="tab">EQUIPMENT COOLING</p>
+              <h3 id="medical-title">Medical chillers</h3>
+            </div>
+            <div className="medical-details">
+              <p>
+                Inside an imaging suite, the scanner itself needs cooling.
+                Filtrine makes closed-loop systems for equipment including MRI
+                and CT scanners and radiotherapy linear accelerators.
+              </p>
+              <p>
+                Selection starts with the equipment model, the heat it releases
+                and the coolant temperature and flow it needs. Depending on the
+                model and site, options include a heat exchanger connected to
+                the hospital’s chilled-water system or a backup pump that takes
+                over if flow is lost.
+              </p>
+              <a href="https://www.filtrine.com/chiller-system-type/medical-chillers/">
+                Explore Filtrine medical chillers
+              </a>
+            </div>
+          </article>
           <div className="end">
             <Jump to="#contact">Discuss a project</Jump>
           </div>
@@ -166,11 +190,16 @@ export default function Home() {
         <Section id="applications">
           <div className="section-lead">
             <Title label="APPLICATIONS">Where we work.</Title>
-            <p>
-              Residential spaces, commercial buildings, offices, hotels,
-              industrial facilities and retail centres each place different
-              demands on their indoor environment.
-            </p>
+            <dl className="sector-list">
+              <dt>Hospitals &amp; healthcare</dt>
+              <dd>Ventilation and cooling for occupied spaces, alongside dedicated chillers for imaging and treatment equipment.</dd>
+              <dt>Commercial buildings</dt>
+              <dd>Cooling and fresh air for offices, hotels and retail centres as occupancy changes throughout the day.</dd>
+              <dt>Industrial facilities</dt>
+              <dd>Ventilation for work areas and cooling sized around heat from machinery and production schedules.</dd>
+              <dt>Residential spaces</dt>
+              <dd>Air conditioning and filtration suited to the rooms people use and the way they live.</dd>
+            </dl>
           </div>
           <Photo
             name="interior"
@@ -187,15 +216,15 @@ export default function Home() {
             <div className="support-rows">
               <div>
                 <small>INSTALLATION</small>
-                <p>Professional implementation of the selected system.</p>
+                <p>We plan the installation around site access, existing equipment and the hours your facility operates.</p>
               </div>
               <div>
                 <small>MAINTENANCE</small>
-                <p>Ongoing care for cooling and ventilation equipment.</p>
+                <p>Maintenance covers the cooling and ventilation equipment in use, with visits planned around its workload.</p>
               </div>
               <div>
                 <small>TECHNICAL SUPPORT</small>
-                <p>Guidance on system operation and climate management.</p>
+                <p>When temperatures drift or airflow drops, we help your team assess the issue and decide what needs attention.</p>
               </div>
             </div>
           </div>

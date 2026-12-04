@@ -15,11 +15,11 @@ export function ClimateHero() {
       <div className="hero-content">
         <div className="hero-type">
           <h1 id="hero-title">
-            <span>Air, under</span> <span>control.</span>
+            <span>Expert cooling.</span> <span>Lasting care.</span>
           </h1>
           <p>
-            Cooling, ventilation and cleaner air for the spaces where we live
-            and work.
+            Specialist HVAC for hospitals, businesses and homes. We help you
+            choose the right system and look after it once it’s running.
           </p>
           <a className="grid-button" href="#solutions">
             Explore solutions <i className="arrow" aria-hidden="true" />
